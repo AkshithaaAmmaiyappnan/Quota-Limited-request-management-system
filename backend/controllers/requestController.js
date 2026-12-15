@@ -1,117 +1,59 @@
 
-const User = require("../models/User");
+
 const Request = require("../models/Request");
+const Quota = require("../models/Quota");
 
 // SUBMIT A REQUEST
 const createRequest = async (req, res) => {
-    let quotaReserved = false;
-
     try {
         const { title, description } = req.body;
 
-        if (!title || !description) {
-            return res.status(400).json({
-                message: "Title and description are required"
-            });
+        if (!title?.trim() || !description?.trim()) {
+            return res.status(400).json({ message: "Title and description are required" });
         }
-
-        // Atomically reserve one quota unit
-        const user = await User.findOneAndUpdate(
-            {
-                _id: req.user._id,
-                $expr: {
-                    $lt: ["$quotaUsed", "$quotaLimit"]
-                }
-            },
-            {
-                $inc: { quotaUsed: 1 }
-            },
-            {
-                new: true
-            }
-        );
-
-        if (!user) {
-            return res.status(403).json({
-                message: "Quota exhausted. You cannot submit more requests."
-            });
-        }
-
-        quotaReserved = true;
 
         const request = await Request.create({
-            user: user._id,
-            title,
-            description
+            user: req.user._id,
+            title: title.trim(),
+            description: description.trim()
         });
 
         res.status(201).json({
-            message: "Request submitted successfully",
-            request,
-            quotaRemaining: user.quotaLimit - user.quotaUsed
+            message: "Request submitted successfully. Waiting for ADMIN approval.",
+            request
         });
-
     } catch (error) {
-
-        // Restore quota if saving the request fails
-        if (quotaReserved) {
-            await User.updateOne(
-                { _id: req.user._id },
-                { $inc: { quotaUsed: -1 } }
-            );
-        }
-
-        res.status(500).json({
-            message: "Request submission failed",
-            error: error.message
-        });
+        res.status(500).json({ message: "Request submission failed", error: error.message });
     }
 };
-
 
 // VIEW MY REQUESTS
 const getMyRequests = async (req, res) => {
     try {
-        const requests = await Request.find({
-            user: req.user._id
-        }).sort({ createdAt: -1 });
+        const requests = await Request.find({ user: req.user._id })
+            .sort({ createdAt: -1 });
 
-        res.status(200).json({
-            message: "Your requests fetched successfully",
-            requests
-        });
-
+        res.status(200).json({ message: "Your requests fetched successfully", requests });
     } catch (error) {
-        res.status(500).json({
-            message: "Failed to fetch requests",
-            error: error.message
-        });
+        res.status(500).json({ message: "Failed to fetch requests", error: error.message });
     }
 };
 
-
-// VIEW MY QUOTA
+// VIEW MY YEARLY QUOTA
 const getMyQuota = async (req, res) => {
     try {
-        const user = await User.findById(req.user._id);
+        const year = new Date().getFullYear();
+        const quota = await Quota.findOne({ user: req.user._id, year });
 
         res.status(200).json({
-            quotaLimit: user.quotaLimit,
-            quotaUsed: user.quotaUsed,
-            quotaRemaining: user.quotaLimit - user.quotaUsed
+            year,
+            quotaLimit: quota?.quotaLimit || 0,
+            quotaUsed: quota?.quotaUsed || 0,
+            quotaRemaining: quota ? quota.quotaLimit - quota.quotaUsed : 0
         });
-
     } catch (error) {
-        res.status(500).json({
-            message: "Failed to fetch quota",
-            error: error.message
-        });
+        res.status(500).json({ message: "Failed to fetch quota", error: error.message });
     }
 };
 
-
-module.exports = {
-    createRequest,
-    getMyRequests,
-    getMyQuota
-};
+module.exports = { createRequest, getMyRequests, getMyQuota };
