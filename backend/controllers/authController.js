@@ -13,7 +13,19 @@ const register = async (req, res) => {
     }
 };
 
-// USER LOGIN
+// ADMIN REGISTRATION
+const registerAdmin = async (req, res) => {
+    try {
+        const result = await authService.registerAdmin(req.body);
+        res.status(201).json(result);
+    } catch (error) {
+        res.status(error.statusCode || 500).json({
+            message: error.message
+        });
+    }
+};
+
+// USER AND ADMIN LOGIN
 const login = async (req, res) => {
     try {
         const result = await authService.loginUser(req.body);
@@ -25,7 +37,7 @@ const login = async (req, res) => {
     }
 };
 
-// USER LOGOUT AND TOKEN REVOCATION
+// LOGOUT AND TOKEN REVOCATION
 const logout = async (req, res) => {
     try {
         const result = await authService.logoutUser(req.user._id);
@@ -37,4 +49,9 @@ const logout = async (req, res) => {
     }
 };
 
-module.exports = { register, login, logout };
+module.exports = {
+    register,
+    registerAdmin,
+    login,
+    logout
+};

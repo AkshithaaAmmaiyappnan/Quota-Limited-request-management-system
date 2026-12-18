@@ -1,9 +1,15 @@
-
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
 const protect = async (req, res, next) => {
     try {
+        if (!process.env.JWT_SECRET) {
+            console.error("JWT_SECRET is not configured");
+            return res.status(500).json({
+                message: "Server authentication configuration error"
+            });
+        }
+
         const authHeader = req.headers.authorization;
 
         if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -14,10 +20,19 @@ const protect = async (req, res, next) => {
 
         const token = authHeader.split(" ")[1];
 
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
-        );
+        if (!token) {
+            return res.status(401).json({
+                message: "Invalid or expired token"
+            });
+        }
+
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        if (!decoded.id || !Number.isInteger(decoded.tokenVersion)) {
+            return res.status(401).json({
+                message: "Invalid or expired token"
+            });
+        }
 
         const user = await User.findById(decoded.id);
 
@@ -28,12 +43,21 @@ const protect = async (req, res, next) => {
         }
 
         req.user = user;
-
-        next();
+        return next();
 
     } catch (error) {
-        return res.status(401).json({
-            message: "Invalid or expired token"
+        if (error.name === "JsonWebTokenError" ||
+            error.name === "TokenExpiredError" ||
+            error.name === "NotBeforeError") {
+            return res.status(401).json({
+                message: "Invalid or expired token"
+            });
+        }
+
+        console.error("Authentication middleware error:", error.message);
+
+        return res.status(500).json({
+            message: "Authentication service temporarily unavailable"
         });
     }
 };
