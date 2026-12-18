@@ -1,0 +1,86 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+  <defs>
+    <style>
+      .title { font: bold 30px Arial; fill: #172554; }
+      .subtitle { font: 16px Arial; fill: #475569; }
+      .heading { font: bold 21px Arial; fill: #ffffff; }
+      .field { font: 15px Arial; fill: #1e293b; }
+      .note { font: 14px Arial; fill: #475569; }
+      .box { fill: #ffffff; stroke: #2563eb; stroke-width: 2.5; rx: 12; }
+      .header { fill: #2563eb; }
+      .line { stroke: #64748b; stroke-width: 2.5; fill: none; }
+      .label { font: bold 14px Arial; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="850" fill="#f8fafc"/>
+  <text x="600" y="55" text-anchor="middle" class="title">Quota-Limited Request Management System</text>
+  <text x="600" y="83" text-anchor="middle" class="subtitle">MongoDB Collection Relationship Diagram</text>
+
+  <!-- USERS -->
+  <rect x="60" y="150" width="310" height="335" class="box"/>
+  <path d="M72 150 H358 Q370 150 370 162 V195 H60 V162 Q60 150 72 150" class="header"/>
+  <text x="215" y="180" text-anchor="middle" class="heading">USERS</text>
+  <g class="field">
+    <text x="85" y="230">_id : ObjectId (PK)</text>
+    <text x="85" y="260">name : String</text>
+    <text x="85" y="290">email : String (Unique)</text>
+    <text x="85" y="320">password : String (Hashed)</text>
+    <text x="85" y="350">role : USER / ADMIN</text>
+    <text x="85" y="380">tokenVersion : Number</text>
+    <text x="85" y="420">createdAt : Date</text>
+    <text x="85" y="450">updatedAt : Date</text>
+  </g>
+
+  <!-- QUOTAS -->
+  <rect x="445" y="150" width="310" height="305" class="box"/>
+  <path d="M457 150 H743 Q755 150 755 162 V195 H445 V162 Q445 150 457 150" class="header"/>
+  <text x="600" y="180" text-anchor="middle" class="heading">QUOTAS</text>
+  <g class="field">
+    <text x="470" y="230">_id : ObjectId (PK)</text>
+    <text x="470" y="260">user : ObjectId (FK)</text>
+    <text x="470" y="290">year : Number</text>
+    <text x="470" y="320">quotaLimit : Number</text>
+    <text x="470" y="350">quotaUsed : Number</text>
+    <text x="470" y="390">createdAt : Date</text>
+    <text x="470" y="420">updatedAt : Date</text>
+  </g>
+
+  <!-- REQUESTS -->
+  <rect x="830" y="150" width="310" height="555" class="box"/>
+  <path d="M842 150 H1128 Q1140 150 1140 162 V195 H830 V162 Q830 150 842 150" class="header"/>
+  <text x="985" y="180" text-anchor="middle" class="heading">REQUESTS</text>
+  <g class="field">
+    <text x="855" y="230">_id : ObjectId (PK)</text>
+    <text x="855" y="260">user : ObjectId (FK)</text>
+    <text x="855" y="290">title : String</text>
+    <text x="855" y="320">description : String</text>
+    <text x="855" y="350">status : String</text>
+    <text x="855" y="380">approvedBy : ObjectId (FK)</text>
+    <text x="855" y="410">approvedAt : Date</text>
+    <text x="855" y="440">rejectedBy : ObjectId (FK)</text>
+    <text x="855" y="470">rejectedAt : Date</text>
+    <text x="855" y="500">cancelledBy : ObjectId (FK)</text>
+    <text x="855" y="530">cancelledAt : Date</text>
+    <text x="855" y="560">quotaYear : Number</text>
+    <text x="855" y="590">quotaRecord : ObjectId (FK)</text>
+    <text x="855" y="620">quotaDeducted : Boolean</text>
+    <text x="855" y="660">createdAt / updatedAt : Date</text>
+  </g>
+
+  <!-- RELATIONSHIPS -->
+  <path d="M370 270 H445" class="line"/>
+  <text x="407" y="255" text-anchor="middle" class="label">1 : N</text>
+
+  <path d="M370 400 H600 V455 H830" class="line"/>
+  <text x="600" y="445" text-anchor="middle" class="label">1 : N</text>
+
+  <path d="M755 300 H790 V540 H830" class="line"/>
+  <text x="790" y="290" text-anchor="middle" class="label">1 : N</text>
+
+  <!-- FOOTER -->
+  <rect x="60" y="755" width="1080" height="55" rx="8" fill="#e2e8f0"/>
+  <text x="600" y="779" text-anchor="middle" class="note">PK = Primary Key | FK = Foreign Key | 1 : N = One-to-Many</text>
+  <text x="600" y="799" text-anchor="middle" class="note">Implemented collections: users, quotas, requests</text>
+</svg>
