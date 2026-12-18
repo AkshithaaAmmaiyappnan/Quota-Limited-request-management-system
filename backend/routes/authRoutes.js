@@ -19,8 +19,7 @@ router.post("/register", register);
 router.post("/login", login);
 
 // ADMIN REGISTRATION - EXISTING ADMIN ONLY
-router.post("/admin-register", protect, adminOnly, registerAdmin);
-
+router.post("/admin-register", protect, adminOnly("ADMIN"), registerAdmin);
 // LOGOUT
 router.post("/logout", protect, logout);
 
