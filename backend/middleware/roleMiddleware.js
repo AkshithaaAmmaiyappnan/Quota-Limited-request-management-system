@@ -1,12 +1,14 @@
 
-const adminOnly = (req, res, next) => {
-    if (req.user && req.user.role === "ADMIN") {
-        return next();
-    }
+const roleMiddleware = (requiredRole) => {
+    return (req, res, next) => {
+        if (req.user && req.user.role === requiredRole) {
+            return next();
+        }
 
-    return res.status(403).json({
-        message: "Access denied. Admin permission required."
-    });
+        return res.status(403).json({
+            message: `Access denied. ${requiredRole} permission required.`
+        });
+    };
 };
 
-module.exports = adminOnly;
+module.exports = roleMiddleware;

@@ -14,7 +14,7 @@ const {
     getUsageReport
 } = require("../controllers/adminController");
 
-router.use(protect, adminOnly);
+router.use(protect, adminOnly("ADMIN"));
 
 router.get("/users", getAllUsers);
 router.get("/requests", getAllRequests);

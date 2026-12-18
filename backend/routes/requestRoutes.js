@@ -1,9 +1,8 @@
 
 const express = require("express");
-
 const router = express.Router();
-
 const protect = require("../middleware/authMiddleware");
+const roleMiddleware = require("../middleware/roleMiddleware");
 
 const {
     createRequest,
@@ -14,13 +13,11 @@ const {
 // All routes require login
 router.use(protect);
 
-// Submit a new request
+// Only USER can access these routes
+router.use(roleMiddleware("USER"));
+
 router.post("/", createRequest);
-
-// View my submitted requests
 router.get("/my-requests", getMyRequests);
-
-// View my remaining quota
 router.get("/my-quota", getMyQuota);
 
 module.exports = router;
