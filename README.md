@@ -55,7 +55,7 @@ Refer to [Collection Diagram Documentation](docs/collection-diagram.md) and [Col
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/AkshithaaAmmaiyappan/Quota-Limited-request-management-system.git
+git clone https://github.com/AkshithaaAmmaiyappnan/Quota-Limited-request-management-system.git
 cd Quota-Limited-request-management-system
 ```
 
@@ -112,6 +112,7 @@ Detailed database documentation and the visual collection diagram are available 
 ## API Endpoints
 
 ### Authentication
+
 | Method | Endpoint |
 |---|---|
 | POST | /api/auth/register |
@@ -120,6 +121,7 @@ Detailed database documentation and the visual collection diagram are available 
 | POST | /api/auth/logout |
 
 ### Admin
+
 | Method | Endpoint |
 |---|---|
 | GET | /api/admin/users |
@@ -131,6 +133,7 @@ Detailed database documentation and the visual collection diagram are available 
 | GET | /api/admin/usage-report |
 
 ### User Requests
+
 | Method | Endpoint |
 |---|---|
 | POST | /api/requests |
@@ -138,6 +141,7 @@ Detailed database documentation and the visual collection diagram are available 
 | GET | /api/requests/my-quota |
 
 ### General
+
 | Method | Endpoint |
 |---|---|
 | GET | / |
