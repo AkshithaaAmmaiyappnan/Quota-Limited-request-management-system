@@ -109,6 +109,39 @@ The backend provides API routes for:
 
 Detailed database documentation and the visual collection diagram are available in the `docs/` directory.
 
+## API Endpoints
+
+### Authentication
+| Method | Endpoint |
+|---|---|
+| POST | /api/auth/register |
+| POST | /api/auth/admin-register |
+| POST | /api/auth/login |
+| POST | /api/auth/logout |
+
+### Admin
+| Method | Endpoint |
+|---|---|
+| GET | /api/admin/users |
+| PUT | /api/admin/assign-quota |
+| GET | /api/admin/requests |
+| PUT | /api/admin/approve/:requestId |
+| PUT | /api/admin/reject/:requestId |
+| PUT | /api/admin/cancel/:requestId |
+| GET | /api/admin/usage-report |
+
+### User Requests
+| Method | Endpoint |
+|---|---|
+| POST | /api/requests |
+| GET | /api/requests/my-requests |
+| GET | /api/requests/my-quota |
+
+### General
+| Method | Endpoint |
+|---|---|
+| GET | / |
+
 ## Author
 
 Akshithaa Ammaiyappan
